@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+import categories from '../../../data/categories.json';
+import tools from '../../../data/tools-index.json';
+import networks from '../../../data/networks-index.json';
+import guides from '../../../data/guides-index.json';
+
+const claudeCmd = `claude mcp add --transport http chuhai-express https://chuhai.express/mcp`;
+const jsonConfig = JSON.stringify(
+  {
+    mcpServers: {
+      'chuhai-express': {
+        type: 'http',
+        url: 'https://chuhai.express/mcp',
+      },
+    },
+  },
+  null,
+  2
+);
+const curlCmd = `# 1. Agent Search 全库毫秒级检索（返回 Markdown）
+curl -s "https://chuhai.express/.well-known/search?q=PartnerStack"
+
+# 2. 边缘缓存实时拉取论坛今日核实优惠码与便宜 VPS
+curl -s "https://chuhai.express/api/live-deals?limit=8"`;
+---
+
+<Base
+  description="零鉴权接入出海快线 (chuhai.express) 远端 Streamable HTTP MCP 服务，让 Claude Code、Cursor、Hermes 与自主 AI Agent 直接查询 599 款跨境工具、1536 家全球联盟周结账期与 4,228 条高佣 Offer。"
+  schema={[
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Chuhai Express iLang-Native MCP Server',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'All',
+      url: 'https://chuhai.express/mcp',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  ]}
+>
+  <section class="hero-box">
+    <div class="shell">
+      <div class="eyebrow">STREAMABLE HTTP MCP · ILANG V5.0 · ZERO API KEY</div>
+      <h1 class="hero-title">
+        给你的 AI Agent 装上<br />
+        <span>跨境工具与全球联盟情报库。</span>
+      </h1>
+      <p class="hero-sub">
+        无需注册密钥，一行配置直连 <code>https://chuhai.express/mcp</code>。支持确定性查询 {tools.length} 款出海基础设施、{networks.length} 家全球 CPA 联盟打款周期、4,228 条高佣项目归属与每日核实促销口令。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="cta-pill" href="https://chuhai.express" target="_blank" rel="noopener noreferrer">访问 chuhai.express 主站 ↗</a>
+        <a class="cta-ghost" href={href('/networks/')}>浏览 1536 家联盟周结索引</a>
+        <a class="cta-ghost" href={href('/tools/')}>浏览 599 款工具 Slug 字典</a>
+        <a class="cta-ghost" href="https://x.chuhai.express/t/deals" target="_blank" rel="noopener noreferrer">实时优惠线报论坛 ↗</a>
+      </div>
+
+      <div class="metric-grid">
+        <a class="panel-card" href="https://chuhai.express/tools/" target="_blank" rel="noopener noreferrer">
+          <div class="metric-num">{tools.length}</div>
+          <div style="font-weight:700;margin-top:6px;">款已核实出海工具 ↗</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">覆盖虚拟卡收款、指纹浏览器、静态代理、便宜 VPS 与接码保号</div>
+        </a>
+        <a class="panel-card" href="https://chuhai.express/offers/networks/" target="_blank" rel="noopener noreferrer">
+          <div class="metric-num">{networks.length}</div>
+          <div style="font-weight:700;margin-top:6px;">家全球 CPA 与联盟评级 ↗</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">起付门槛、周结日结账期、USDT 与 PayPal 收款方式全标注</div>
+        </a>
+        <a class="panel-card" href="https://chuhai.express/offers/" target="_blank" rel="noopener noreferrer">
+          <div class="metric-num">4,228</div>
+          <div style="font-weight:700;margin-top:6px;">条高佣 Offer 归属反查 ↗</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">精准过滤终身循环佣金、自动批号与 Google Ads 竞价白名单</div>
+        </a>
+        <a class="panel-card" href="https://x.chuhai.express/t/deals" target="_blank" rel="noopener noreferrer">
+          <div class="metric-num">7×24</div>
+          <div style="font-weight:700;margin-top:6px;">实时优惠与晒单社区 ↗</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">每日自动核验海外商家折扣码并同步至主站边缘接口</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="shell">
+      <div class="sec-head">
+        <h2>30 秒快速挂载远程 MCP</h2>
+        <a href={href('/protocol/')}>查看完整 iLang v5.0 协议与 OpenAPI 端点 →</a>
+      </div>
+      <div class="cards-3">
+        <div class="panel-card">
+          <h3 style="margin:0 0 10px;font-size:16px;">1. Claude Code 命令行挂载</h3>
+          <div class="code-box">
+            <button class="copy-btn" type="button" data-copy>复制</button>
+            <pre style="margin:0;"><code>{claudeCmd}</code></pre>
+          </div>
+        </div>
+        <div class="panel-card">
+          <h3 style="margin:0 0 10px;font-size:16px;">2. Cursor / Antigravity / Desktop</h3>
+          <div class="code-box">
+            <button class="copy-btn" type="button" data-copy>复制</button>
+            <pre style="margin:0;"><code>{jsonConfig}</code></pre>
+          </div>
+        </div>
+        <div class="panel-card">
+          <h3 style="margin:0 0 10px;font-size:16px;">3. REST 与 Agent Search 直调</h3>
+          <div class="code-box">
+            <button class="copy-btn" type="button" data-copy>复制</button>
+            <pre style="margin:0;"><code>{curlCmd}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="shell">
+      <div class="sec-head">
+        <h2>十一大跨境工具分类矩阵</h2>
+        <a href="https://chuhai.express/categories/" target="_blank" rel="noopener noreferrer">前往主站查看完整选型对比表 ↗</a>
+      </div>
+      <div class="cards-3">
+        {categories.map((c) => {
+          const count = tools.filter((t) => t.category === c.name).length;
+          return (
+            <a class="panel-card" href={c.url} target="_blank" rel="noopener noreferrer">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="tag-chip ok">{c.id}</span>
+                <span style="font-size:13px;color:var(--muted);">{count} 款工具 ↗</span>
+              </div>
+              <h3 style="margin:0 0 8px;font-size:18px;">{c.name}</h3>
+              <p style="margin:0;font-size:14px;color:var(--muted);">{c.description}</p>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="border-bottom:none;">
+    <div class="shell">
+      <div class="sec-head">
+        <h2>最新跨境实操算账攻略（附 DSH 工程书）</h2>
+        <a href="https://chuhai.express/guides/" target="_blank" rel="noopener noreferrer">阅读主站全部实操攻略 ↗</a>
+      </div>
+      <div class="cards-3">
+        {guides.map((g) => (
+          <a class="panel-card" href={g.url} target="_blank" rel="noopener noreferrer">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="tag-chip">{g.eyebrow}</span>
+              <small style="color:var(--muted);">{g.updated_at}</small>
+            </div>
+            <h3 style="margin:0 0 8px;font-size:18px;">{g.title}</h3>
+            <p style="margin:0;font-size:14px;color:var(--muted);">{g.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

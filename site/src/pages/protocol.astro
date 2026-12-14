@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const protocolText = readFileSync(resolve(process.cwd(), '../protocol/chuhai-express.ilang.md'), 'utf-8').trim();
+const endpoints = [
+  ['POST /mcp', 'https://chuhai.express/mcp', 'iLang v5.0 原生 Streamable HTTP MCP 端点（JSON-RPC 2.0，7 个只读工具）'],
+  ['GET /.well-known/search?q={query}', 'https://chuhai.express/.well-known/search?q=Stripe', 'Search for Agents 全库检索（直接返回干净 Markdown）'],
+  ['GET /api/live-deals', 'https://chuhai.express/api/live-deals?limit=12', 'Cloudflare 边缘缓存拉取论坛每日核实优惠码与便宜 VPS 线报'],
+  ['GET /api/offers', 'https://chuhai.express/api/offers?track=saas&sem_ok=true&limit=10', '筛选 2,815 条已核实 SaaS / DTC / CPA 高佣联盟项目'],
+  ['GET /api/networks', 'https://chuhai.express/api/networks?fast_cycle=true&crypto_ok=true', '筛选支持周结与 USDT 打款的全球 CPA 联盟网络'],
+  ['GET /api/offer-radar?q={query}', 'https://chuhai.express/api/offer-radar?q=VPN', '跨网实时反查海外在跑 CPA Offer 归属哪家联盟网'],
+  ['GET /api/blueprint', 'https://chuhai.express/api/blueprint?scenario=indie_saas_mor', '动态编译指定跨境业务场景的 ::ILANG::v5.0 执行蓝图'],
+  ['GET /openapi.json', 'https://chuhai.express/openapi.json', '完整 OpenAPI 3.1 机器可读接口契约'],
+];
+---
+
+<Base
+  title="iLang v5.0 跨境选型路由主协议与公开 REST API 契约"
+  description="出海快线 (chuhai.express) 官方 ::ILANG::v5.0 跨境工具选型、MoR 免公司全球收单、联盟竞价合规与多账号防关联路由协议全文及公开零鉴权 REST 接口清单。"
+>
+  <section class="hero-box">
+    <div class="shell">
+      <div class="eyebrow">::ILANG::V5.0 MASTER PROTOCOL &amp; OPENAPI 3.1</div>
+      <h1 class="hero-title">iLang v5.0 主协议与<span>零鉴权接口契约。</span></h1>
+      <p class="hero-sub">
+        可直接将下方协议块装入你的自定义 Agent 系统提示词，或通过公开 REST / MCP 端点按需实时检索。
+      </p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="shell">
+      <div class="sec-head">
+        <h2>主协议全文（`protocol/chuhai-express.ilang.md`）</h2>
+        <a href="https://chuhai.express/ai/protocol.ilang.md" target="_blank" rel="noopener noreferrer">查看主站线上实时协议源 ↗</a>
+      </div>
+      <div class="code-box">
+        <button class="copy-btn" type="button" data-copy>复制协议</button>
+        <pre style="margin:0;"><code>{protocolText}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="border-bottom:none;">
+    <div class="shell">
+      <div class="sec-head">
+        <h2>公开零鉴权服务端点一览</h2>
+        <a href="https://chuhai.express/openapi.json" target="_blank" rel="noopener noreferrer">下载 OpenAPI 3.1 JSON ↗</a>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>端点方法与路径</th>
+              <th>功能说明</th>
+              <th>线上实测直达</th>
+            </tr>
+          </thead>
+          <tbody>
+            {endpoints.map(([ep, url, desc]) => (
+              <tr>
+                <td><code>{ep}</code></td>
+                <td>{desc}</td>
+                <td><a class="link-ext" href={url} target="_blank" rel="noopener noreferrer">测试端点 ↗</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Base>

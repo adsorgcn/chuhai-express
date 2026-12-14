@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import categories from '../../../data/categories.json';
+import tools from '../../../data/tools-index.json';
+---
+
+<Base
+  title="599 款跨境出海工具 Slug 字典与开放分类目录"
+  description="供 AI Agent 调用 get_entry(kind='tool', slug=...) 使用的 599 款已核实出海工具标准标识符字典，涵盖虚拟卡收款、指纹浏览器、便宜 VPS、接码平台与广告追踪工具。"
+  schema={[
+    {
+      '@type': 'Dataset',
+      name: 'Chuhai Express 228 Verified Cross-Border Tools Taxonomy',
+      description: 'Canonical slug identifier and category taxonomy for 599 verified cross-border tools.',
+      url: 'https://adsorgcn.github.io/chuhai-express/tools/',
+      license: 'https://opensource.org/licenses/MIT',
+      isBasedOn: 'https://chuhai.express/tools/',
+    },
+  ]}
+>
+  <section class="hero-box">
+    <div class="shell">
+      <div class="eyebrow">CANONICAL SLUG DIRECTORY · {tools.length} VERIFIED TOOLS</div>
+      <h1 class="hero-title">{tools.length} 款出海工具<span>标准 Slug 字典。</span></h1>
+      <p class="hero-sub">
+        AI Agent 调用 <code>get_entry</code> 或开发者拼接主站工具卡链接时，可直接使用下方规范 <code>slug</code>。点击任一卡片直达主站核验详情页。
+      </p>
+      <div class="filter-bar">
+        <input id="tool-q" class="filter-input" type="search" placeholder="搜索工具名、slug、分类或用途（如 Stripe、MoreLogin、Porkbun、VPS）..." aria-label="过滤出海工具" />
+        <a class="cta-pill" href="https://chuhai.express/tools/" target="_blank" rel="noopener noreferrer">主站工具索引 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="border-bottom:none;">
+    <div class="shell">
+      {categories.map((cat) => {
+        const items = tools.filter((t) => t.category === cat.name);
+        return (
+          <div class="cat-group" style="margin-bottom:36px;">
+            <div class="sec-head">
+              <h2>{cat.name} <small style="color:var(--muted);font-size:15px;">({items.length})</small></h2>
+              <a href={cat.url} target="_blank" rel="noopener noreferrer">主站 {cat.name} 选型指南 ↗</a>
+            </div>
+            <div class="cards-3">
+              {items.map((t) => (
+                <a
+                  class="panel-card tool-item"
+                  data-tool={`${t.name} ${t.slug} ${t.category} ${t.one_line} ${(t.tags || []).join(' ')}`.toLowerCase()}
+                  href={t.detail_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                    <code style="font-size:12px;color:var(--signal);">{t.slug}</code>
+                    <span class="tag-chip">{t.pricing}</span>
+                  </div>
+                  <h3 style="margin:0 0 6px;font-size:17px;">{t.name} ↗</h3>
+                  <p style="margin:0;font-size:13px;color:var(--muted);">{t.one_line}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <script is:inline>
+    const tInput = document.getElementById('tool-q');
+    const tCards = Array.from(document.querySelectorAll('.tool-item'));
+    const groups = Array.from(document.querySelectorAll('.cat-group'));
+    tInput?.addEventListener('input', () => {
+      const q = tInput.value.trim().toLowerCase();
+      for (const c of tCards) {
+        c.hidden = Boolean(q && !(c.dataset.tool || '').includes(q));
+      }
+      for (const g of groups) {
+        const anyVisible = g.querySelector('.tool-item:not([hidden])');
+        g.hidden = !anyVisible;
+      }
+    });
+  </script>
+</Base>

@@ -1,0 +1,146 @@
+---
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/sometype-mono/wght.css';
+import '../styles/global.css';
+import { site } from '../site.config';
+import { abs, href, local } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description = site.description, schema = [] } = Astro.props;
+const current = local(Astro.url.pathname);
+const canonical = abs(current);
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name}｜跨境工具与全球联盟开放 MCP 索引`;
+
+const baseGraph = [
+  {
+    '@type': 'WebSite',
+    '@id': abs('/') + '#website',
+    name: site.name,
+    url: abs('/'),
+    description: site.description,
+    inLanguage: 'zh-CN',
+    isPartOf: {
+      '@type': 'WebSite',
+      name: '出海快线 (Chuhai Express)',
+      url: 'https://chuhai.express/',
+    },
+  },
+  ...schema,
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={abs('/og.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href={href('/llms.txt')} />
+    <meta name="theme-color" content="#080d0b" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': baseGraph }).replace(/</g, '\u003c')} />
+  </head>
+  <body>
+    <div class="top-ribbon">
+      <div class="shell">
+        <span>当前为开发者与 AI Agent 开放协议索引站（GitHub Pages）</span>
+        <span>
+          完整可视化选品台与实时查 Offer 请前往主站：
+          <a href="https://chuhai.express" target="_blank" rel="noopener noreferrer">chuhai.express ↗</a>
+          &nbsp;·&nbsp;
+          <a href="https://x.chuhai.express/t/deals" target="_blank" rel="noopener noreferrer">论坛即时优惠 ↗</a>
+        </span>
+      </div>
+    </div>
+
+    <header class="site-head">
+      <div class="shell head-bar">
+        <a class="brand" href={href('/')}>
+          <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#13241d" stroke="#d8ff52" stroke-width="2" />
+            <path d="M16 45 L30 19 H38 L24 45 Z M28 45 L42 19 H49 L35 45 Z" fill="#d8ff52" />
+          </svg>
+          <span>出海快线</span>
+          <span class="brand-badge">Open MCP Kit</span>
+        </a>
+
+        <nav class="nav-links" aria-label="开发者文档导航">
+          {site.nav.map((item) => (
+            <a href={href(item.href)} aria-current={current === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a class="cta-ghost" href="https://github.com/adsorgcn/chuhai-express" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="cta-pill" href="https://chuhai.express" target="_blank" rel="noopener noreferrer">打开主站 ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <div class="shell">
+      <section class="closing-band" aria-label="主站工作台入口">
+        <div>
+          <div class="eyebrow">OFFICIAL WORKBENCH · CHUHAI.EXPRESS</div>
+          <h2 style="margin:10px 0 6px;font-size:22px;">需要可视化筛选 4,228 条高佣 Offer 或查看实时优惠码？</h2>
+          <p style="margin:0;color:var(--muted);font-size:15px;">主站提供按美区流量、终身分成、Google Ads 竞价规则的交互选品工作台，并与论坛晒单排雷实时打通。</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="cta-pill" href="https://chuhai.express/offers/" target="_blank" rel="noopener noreferrer">查 Offer 归属工作台 ↗</a>
+          <a class="cta-ghost" href="https://chuhai.express/deals/" target="_blank" rel="noopener noreferrer">今日实时优惠雷达 ↗</a>
+          <a class="cta-ghost" href="https://x.chuhai.express/t/market" target="_blank" rel="noopener noreferrer">交易广场论坛 ↗</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-foot">
+      <div class="shell" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+        <span>© 2026 Eastsoft Inc. · MIT Licensed Open MCP &amp; Schema Companion</span>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;">
+          <a href="https://chuhai.express" target="_blank" rel="noopener noreferrer">出海快线主站</a>
+          <a href="https://chuhai.express/offers/networks/" target="_blank" rel="noopener noreferrer">1536 家联盟评级</a>
+          <a href="https://chuhai.express/guides/" target="_blank" rel="noopener noreferrer">跨境实操教程</a>
+          <a href="https://x.chuhai.express/t/deals" target="_blank" rel="noopener noreferrer">即时优惠论坛</a>
+          <a href={href('/llms.txt')}>llms.txt</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      document.addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-copy]');
+        if (!btn) return;
+        const target = btn.parentElement?.querySelector('code');
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.textContent || '');
+          const old = btn.textContent;
+          btn.textContent = '已复制';
+          setTimeout(() => { btn.textContent = old; }, 1600);
+        } catch {}
+      });
+    </script>
+  </body>
+</html>

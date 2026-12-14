@@ -1,0 +1,68 @@
+[
+  {
+    "id": "affiliate",
+    "name": "联盟营销平台",
+    "description": "寻找海外高佣合作项目，管理推广链接与循环分成。",
+    "url": "https://chuhai.express/categories/affiliate/"
+  },
+  {
+    "id": "traffic",
+    "name": "流量平台",
+    "description": "除了谷歌和脸书，跑海外买量真正天天在投的成人站、弹窗 Push、原生信息流与域名直跳流量源都在这。",
+    "url": "https://chuhai.express/categories/traffic/"
+  },
+  {
+    "id": "cashback",
+    "name": "返利网",
+    "description": "覆盖美、英、加、德、法、西、意、荷、北欧、日本、澳洲、东南亚、巴西等 58 家各国返利网与实时比价工具。",
+    "url": "https://chuhai.express/categories/cashback/"
+  },
+  {
+    "id": "ai",
+    "name": "AI工具",
+    "description": "精选大模型接口、AI 编程、多语种音视频与工作流编排工具。",
+    "url": "https://chuhai.express/categories/ai/"
+  },
+  {
+    "id": "ads",
+    "name": "投放和追踪",
+    "description": "打通海外搜索与社媒买量渠道、点击追踪器及爆款素材情报。",
+    "url": "https://chuhai.express/categories/ads/"
+  },
+  {
+    "id": "creative",
+    "name": "素材和效率",
+    "description": "搞定落地页设计、短视频剪辑、批量抠图压缩与跨时区协作。",
+    "url": "https://chuhai.express/categories/creative/"
+  },
+  {
+    "id": "web",
+    "name": "建站与服务器",
+    "description": "平价买海外域名、选高性价比国外 VPS 或直接免运维托管上线独立站。",
+    "url": "https://chuhai.express/categories/web/"
+  },
+  {
+    "id": "payments",
+    "name": "虚拟卡和收款",
+    "description": "按你跑的真实行业选收款通道：从普通 SaaS 免公司收单，到成人、AI 伴侣、黑五保健品、博彩、加密收银台和买量虚拟卡一次配齐。",
+    "url": "https://chuhai.express/categories/payments/"
+  },
+  {
+    "id": "seo",
+    "name": "SEO和数据",
+    "description": "挖掘海外飙升关键词、反查竞品流量外链并监控站内转化行为。",
+    "url": "https://chuhai.express/categories/seo/"
+  },
+  {
+    "id": "numbers",
+    "name": "接码和海外号",
+    "description": "配置长期海外实体 eSIM 保号、云商务总机、事务邮件与客服框。",
+    "url": "https://chuhai.express/categories/numbers/"
+  },
+  {
+    "id": "privacy",
+    "name": "指纹浏览器",
+    "description": "通过反检测指纹隔离与干净海外住宅代理保护多账号矩阵安全。",
+    "url": "https://chuhai.express/categories/privacy/"
+  }
+]

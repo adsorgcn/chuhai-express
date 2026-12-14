@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import networks from '../../../data/networks-index.json';
+---
+
+<Base
+  title="全球 1536 家 CPA 与广告联盟结算账期开放索引"
+  description="开发者与推客速查表：汇总 1536 家海外 CPA、SaaS 与独立站联盟网络的在跑 Offer 规模、起付金额、周结日结账期、USDT 打款支持与追踪系统，直连出海快线主站评级页。"
+  schema={[
+    {
+      '@type': 'Dataset',
+      name: 'Chuhai Express Global 1536 Affiliate & CPA Networks Payout Index',
+      description: 'Open payout cycle, minimum threshold, USDT/PayPal support, and tracking platform index for 1536 overseas affiliate networks.',
+      url: 'https://adsorgcn.github.io/chuhai-express/networks/',
+      license: 'https://opensource.org/licenses/MIT',
+      isBasedOn: 'https://chuhai.express/offers/networks/',
+    },
+  ]}
+>
+  <section class="hero-box">
+    <div class="shell">
+      <div class="eyebrow">OPEN DATASET · {networks.length} AFFILIATE &amp; CPA NETWORKS</div>
+      <h1 class="hero-title">全球 {networks.length} 家联盟网络<span>结算与收款索引。</span></h1>
+      <p class="hero-sub">
+        本页提供 `lookup_affiliate_networks` MCP 工具对应的结构化字段速查。点击任一联盟名称直接新窗口打开主站完整评级卡与在跑高佣项目列表。
+      </p>
+      <div class="filter-bar">
+        <input id="net-q" class="filter-input" type="search" placeholder="输入联盟名称、USDT、PayPal、Net-7、Everflow 等关键词即时过滤..." aria-label="过滤联盟网络" />
+        <a class="cta-pill" href="https://chuhai.express/offers/networks/" target="_blank" rel="noopener noreferrer">主站多维筛选台 ↗</a>
+        <a class="cta-ghost" href="https://x.chuhai.express/t/market" target="_blank" rel="noopener noreferrer">论坛收款晒单区 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="border-bottom:none;">
+    <div class="shell">
+      <div class="data-table-wrap">
+        <table class="data-table" id="net-table">
+          <thead>
+            <tr>
+              <th>联盟名称 (`slug`)</th>
+              <th>类型</th>
+              <th>起付门槛</th>
+              <th>发款周期</th>
+              <th>打款渠道</th>
+              <th>追踪系统</th>
+              <th>主站详情与评价</th>
+            </tr>
+          </thead>
+          <tbody>
+            {networks.map((n) => (
+              <tr data-row={`${n.name} ${n.slug} ${n.kind} ${n.payment_cycle} ${n.payout_methods} ${n.tracking_software}`.toLowerCase()}>
+                <td>
+                  <a class="link-ext" href={n.detail_url} target="_blank" rel="noopener noreferrer">{n.name}</a>
+                  <div style="font-size:12px;color:var(--muted);"><code>{n.slug}</code> · {n.offer_count} Offers</div>
+                </td>
+                <td><span class="tag-chip">{n.kind.toUpperCase()}</span></td>
+                <td>{n.min_payout_label}</td>
+                <td>
+                  {n.fast_cycle ? <span class="tag-chip ok">{n.payment_cycle}</span> : n.payment_cycle}
+                </td>
+                <td style="max-width:220px;">{n.payout_methods}</td>
+                <td>{n.tracking_software || '自研平台'}</td>
+                <td>
+                  <a class="link-ext" href={n.detail_url} target="_blank" rel="noopener noreferrer">评级详情 ↗</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const input = document.getElementById('net-q');
+    const rows = Array.from(document.querySelectorAll('#net-table tbody tr'));
+    input?.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      for (const r of rows) {
+        r.hidden = Boolean(q && !(r.dataset.row || '').includes(q));
+      }
+    });
+  </script>
+</Base>
