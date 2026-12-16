@@ -1,5 +1,13 @@
 [
   {
+    "id": "host-speed-test-before-buy",
+    "title": "花0元测6国节点再买主机，加载慢1秒少赚的真账",
+    "eyebrow": "测速选机",
+    "summary": "买主机前先用免费多点测速把DNS耗时与首屏时间量出来，六个节点各测三次，首屏超2.5秒的机房直接淘汰，省下年付退款扯皮。",
+    "updated_at": "2026-12-16",
+    "url": "https://chuhai.express/guides/host-speed-test-before-buy/"
+  },
+  {
     "id": "backlink-price-veto-check",
     "title": "买外链被中间商加价5倍，英文站挂牌比价真账",
     "eyebrow": "外链排雷",
